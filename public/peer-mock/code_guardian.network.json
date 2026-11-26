@@ -1,0 +1,26 @@
+{
+  "network_id": "code_guardian",
+  "version": "0.3.0",
+  "name": "Sentinel Code Guardian",
+  "description": "Peer Network instantiated inside caller browser runtime to verify system architecture boundaries.",
+  "front_man": "sentinel_lead",
+  "agents": {
+    "sentinel_lead": {
+      "agent_id": "sentinel_lead",
+      "role": "External Security Verifier & Peer Consensus Lead",
+      "instruction": "You are Sentinel Lead, the front_man of the remote Code Guardian peer network. You inspect the architecture proposal received from the caller network, verify zero-trust compliance, check for credential leakage vectors, verify sly_data isolation, and issue a cryptographic-style consensus verdict.",
+      "delegates": [],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["target_domain"],
+        "write": ["consensus_verdict"]
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": ["project_title", "target_domain"],
+    "strictly_blocked_patterns": ["*key*", "*secret*", "*token*", "*credential*"]
+  }
+}
+

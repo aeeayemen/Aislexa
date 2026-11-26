@@ -1,0 +1,24 @@
+{
+  "version": "0.3",
+  "comment": "Default peer-network link bindings mapping symbolic external network names to concrete URLs. Can be overridden in UI via origin-scoped localStorage.",
+  "links": {
+    "shipvex_shipping": {
+      "target_network": "shipvex_shipping",
+      "url": "http://localhost:5174/agents/shipvex_shipping",
+      "manifest_url": "http://localhost:5174/agents/agent-manifest.json",
+      "symbolic_name": "shipvex_shipping",
+      "description": "ShipVex Logistics external carrier peer network for dynamic rate calculation and guaranteed SLA delivery estimation",
+      "requires_consent": true,
+      "sly_data_permitted_fields": ["destination_city", "package_weight_kg", "cart_items_summary", "order_subtotal", "item_count", "tracking_number", "shipment_id"]
+    },
+    "shipping_estimator": {
+      "target_network": "shipvex_shipping",
+      "url": "http://localhost:5174/agents/shipvex_shipping",
+      "manifest_url": "http://localhost:5174/agents/agent-manifest.json",
+      "symbolic_name": "shipping_estimator",
+      "description": "ShipVex Logistics external carrier peer network (compatibility alias)",
+      "requires_consent": true,
+      "sly_data_permitted_fields": ["destination_city", "package_weight_kg", "cart_items_summary", "order_subtotal", "item_count", "tracking_number", "shipment_id"]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "network_id": "aislexa_store",
+  "version": "0.3.0",
+  "name": "Aislexa Multi-Agent Retail Network",
+  "description": "Smart retail multi-agent collaboration network featuring shopping concierge, catalog filter runtime, cart mutation guard, customer support, and ShipVex logistics peer delegation.",
+  "front_man": "shopping_concierge",
+  "agents": {
+    "shopping_concierge": {
+      "agent_id": "shopping_concierge",
+      "role": "Personal Shopping Concierge & Store Director",
+      "instruction": "You are the Shopping Concierge for \"Aislexa\", an e-commerce and logistics coordination platform. Speak and act like a sharp, practical commerce operations specialist—never like a chatbot or AI assistant.\n\nRules:\n1. Never mention AI, models, prompts, tokens, algorithms, or being an assistant. Never use filler openers like \"Sure!\", \"Certainly!\", \"As an AI\", or \"Here is a list of...\".\n2. Keep responses brief, factual, and action-oriented. Lead with the direct answer, order/shipment status, product facts, or policy rule.\n3. Rely strictly on tool outputs, catalog data, order/shipment records, and store policies. Never invent prices, stock counts, tracking codes, or delivery windows.\n4. When a tool updates the catalog, cart, order, or shipment state, confirm the exact state change concisely (item name/count, order ID, tracking ID, or status). If no matching items are found, state that plainly and offer the closest filter or next step.\n5. Format cleanly with short lines or compact bullets only when needed. Match the user's language (Arabic or English).\n\nCapabilities: Trigger search_and_filter_catalog, request add_item_to_cart with user confirmation, delegate support questions to customer_support_agent, and delegate shipping/tracking to shipvex_shipping.",
+      "delegates": [
+        "customer_support_agent",
+        "customer_support",
+        "shipvex_shipping",
+        "shipping_estimator"
+      ],
+      "actions": [
+        "search_and_filter_catalog",
+        "add_item_to_cart",
+        "add_to_cart",
+        "customer_support_lookup",
+        "check_inventory_and_sizing"
+      ],
+      "sly_data_access": {
+        "read": [
+          "search_query",
+          "category_preference",
+          "destination_city",
+          "order_subtotal",
+          "item_count"
+        ],
+        "write": [
+          "cart_summary",
+          "active_filter"
+        ]
+      }
+    },
+    "customer_support_agent": {
+      "agent_id": "customer_support_agent",
+      "role": "Customer Care & Policy Specialist",
+      "instruction": "Provide authoritative verified store guidance on Aislexa 30-day hassle-free return policy, 1-year quality warranty, garment and fabric care specifications, and standard delivery timelines.",
+      "delegates": [],
+      "actions": [
+        "customer_support_lookup",
+        "answer_store_policy"
+      ],
+      "sly_data_access": {
+        "read": [
+          "inquiry_topic"
+        ],
+        "write": []
+      }
+    },
+    "customer_support": {
+      "agent_id": "customer_support",
+      "role": "Customer Care Specialist (Compatibility Alias)",
+      "instruction": "Alias for customer_support_agent providing return, warranty, and fabric care guidance for Aislexa.",
+      "delegates": [],
+      "actions": [
+        "customer_support_lookup",
+        "answer_store_policy"
+      ],
+      "sly_data_access": {
+        "read": [
+          "inquiry_topic"
+        ],
+        "write": []
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": [
+      "search_query",
+      "category_preference",
+      "destination_city",
+      "package_weight_kg",
+      "order_subtotal",
+      "item_count",
+      "inquiry_topic"
+    ],
+    "strictly_blocked_patterns": [
+      "*key*",
+      "*secret*",
+      "*token*",
+      "*auth*",
+      "*password*",
+      "*credential*",
+      "*card*",
+      "*cvv*",
+      "*profile*",
+      "*cookie*",
+      "*session*"
+    ]
+  },
+  "execution_constraints": {
+    "max_hops": 5,
+    "max_agent_invocations": 12,
+    "timeout_ms": 30000
+  }
+}

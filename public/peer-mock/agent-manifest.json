@@ -1,0 +1,26 @@
+{
+  "spec_version": "0.3",
+  "site_id": "global-logistics-peer-site",
+  "name": "Global Express Logistics Peer Network",
+  "description": "Third-Party Logistics Peer Agent Site providing dynamic carrier rate calculations, cross-border customs estimates, and carbon footprint tracking.",
+  "canonical_origin": "https://peer-logistics.agenticweb.org",
+  "networks": {
+    "shipping_estimator": {
+      "front_man": "dispatcher_lead",
+      "hocon": "/peer-mock/shipping_estimator.network.json",
+      "description": "External multi-carrier logistics calculation & delivery SLA estimator network",
+      "version": "0.3.0",
+      "author": "Global Express Logistics Alliance",
+      "capabilities": [
+        "dynamic_rate_calculation",
+        "carrier_sla_prediction",
+        "customs_duty_estimation"
+      ]
+    }
+  },
+  "peer_policy": {
+    "allow_outbound_links": false,
+    "default_sly_data_boundary": "deny-all",
+    "require_user_consent": true
+  }
+}

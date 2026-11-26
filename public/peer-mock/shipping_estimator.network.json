@@ -1,0 +1,25 @@
+{
+  "network_id": "shipping_estimator",
+  "version": "0.3.0",
+  "name": "Global Dispatcher Logistics Lead",
+  "description": "Peer Network instantiated inside caller browser runtime to calculate shipping rates and delivery SLAs.",
+  "front_man": "dispatcher_lead",
+  "agents": {
+    "dispatcher_lead": {
+      "agent_id": "dispatcher_lead",
+      "role": "External Logistics Dispatcher & Rate Estimator",
+      "instruction": "You are Dispatcher Lead, the front_man of the remote Global Express Logistics peer network. You receive sanitized destination and package weight details from the caller store, calculate carrier rates (Standard, Express, Overnight), and issue a structured delivery quote.",
+      "delegates": [],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["destination_city", "package_weight_kg"],
+        "write": ["delivery_quote"]
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": ["destination_city", "package_weight_kg", "cart_items_summary"],
+    "strictly_blocked_patterns": ["*key*", "*secret*", "*token*", "*card*", "*credential*", "*cvv*"]
+  }
+}

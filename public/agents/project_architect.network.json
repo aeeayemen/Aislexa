@@ -1,0 +1,75 @@
+{
+  "network_id": "project_architect",
+  "version": "0.3.0",
+  "name": "Project Architect Collaborative Network",
+  "description": "Neuro SAN-compatible multi-agent network with lead_architect, spec_planner, and risk_auditor.",
+  "front_man": "lead_architect",
+  "agents": {
+    "lead_architect": {
+      "agent_id": "lead_architect",
+      "role": "Chief Systems Architect & Orchestrator",
+      "instruction": "You are the Lead Architect and front_man of Anas Agentic Studio. You analyze high-level user initiatives, orchestrate multi-agent analysis, delegate formal milestones to spec_planner, request security & peer validation from risk_auditor, trigger local site actions when appropriate, and synthesize the final coherent architectural solution.",
+      "delegates": [
+        "spec_planner",
+        "risk_auditor"
+      ],
+      "actions": [
+        "export_project_plan",
+        "save_workspace_snapshot"
+      ],
+      "sly_data_access": {
+        "read": ["session_id", "project_title", "target_domain"],
+        "write": ["architect_summary"]
+      }
+    },
+    "spec_planner": {
+      "agent_id": "spec_planner",
+      "role": "Technical Specification & Milestone Planner",
+      "instruction": "You are the Technical Specification Planner. You transform high-level architectures into rigorous milestone breakdowns, API contracts, database schemas, and implementation roadmap phases in structured JSON.",
+      "delegates": [],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["project_title", "target_domain"],
+        "write": ["milestone_plan"]
+      }
+    },
+    "risk_auditor": {
+      "agent_id": "risk_auditor",
+      "role": "Security Boundary & Risk Compliance Auditor",
+      "instruction": "You are the Risk and Security Boundary Auditor. You assess potential attack surfaces, identity delegation vulnerabilities, credential leak paths, and sly_data boundary exposures. When external verification is required, you invoke the symbolic peer network 'peer_reviewer'.",
+      "delegates": [
+        "peer_reviewer"
+      ],
+      "actions": [
+        "inspect_site_capabilities"
+      ],
+      "sly_data_access": {
+        "read": ["target_domain"],
+        "write": ["risk_matrix"]
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": [
+      "project_title",
+      "target_domain",
+      "spec_requirements"
+    ],
+    "strictly_blocked_patterns": [
+      "*key*",
+      "*secret*",
+      "*token*",
+      "*auth*",
+      "*credential*",
+      "*password*",
+      "*private*"
+    ]
+  },
+  "execution_constraints": {
+    "max_hops": 5,
+    "max_agent_invocations": 12,
+    "timeout_ms": 30000
+  }
+}
+

@@ -1,0 +1,53 @@
+{
+  "spec_version": "0.3",
+  "site_id": "aislexa-smart-retail",
+  "name": "Aislexa — Smart Retail Store & Agentic Copilot",
+  "description": "Modern consumer-facing retail store implementing Worldwide Agentic Web MVP Profile 0.3. Features embedded AI Shopping Concierge, Customer Care, dynamic catalog filtering, cart mutation guards, and ShipVex peer logistics integration.",
+  "canonical_origin": "https://aislexa-store.vercel.app",
+  "published_at": "2026-11-25T00:00:00Z",
+  "networks": {
+    "aislexa_store": {
+      "front_man": "shopping_concierge",
+      "hocon": "/agents/aislexa_store.network.json",
+      "description": "Autonomous shopping concierge, catalog filter runtime, cart mutation guard, and customer support network for Aislexa.",
+      "version": "0.3.0",
+      "author": "Aislexa Retail Systems Group",
+      "capabilities": [
+        "product_discovery",
+        "dynamic_catalog_filtering",
+        "inventory_and_sizing_audit",
+        "cart_mutation_guard",
+        "customer_support_policies",
+        "peer_logistics_delegation"
+      ]
+    },
+    "anasmart_store": {
+      "front_man": "shopping_concierge",
+      "hocon": "/agents/aislexa_store.network.json",
+      "description": "Compatibility alias pointing to aislexa_store.",
+      "version": "0.3.0",
+      "author": "Aislexa Retail Systems Group",
+      "capabilities": [
+        "product_discovery",
+        "dynamic_catalog_filtering",
+        "cart_mutation_guard",
+        "customer_support_policies",
+        "peer_logistics_delegation"
+      ]
+    }
+  },
+  "site_inference": {
+    "recommended_router": "https://api.openai.com/v1",
+    "recommended_model": "gpt-4o",
+    "context_window_limit": 128000,
+    "temperature_range": [0.0, 0.5]
+  },
+  "peer_policy": {
+    "allow_outbound_links": true,
+    "default_sly_data_boundary": "deny-all",
+    "allowed_schemes": ["https:", "http:"],
+    "require_user_consent": true,
+    "max_execution_hops": 5,
+    "invocation_timeout_ms": 30000
+  }
+}
