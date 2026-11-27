@@ -66,7 +66,10 @@ export const HeroBanner: React.FC<Props> = ({
         </div>
 
         {/* Quick Copilot Prompts Card */}
-        <div className="w-full lg:w-80 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4.5 space-y-3 shrink-0 shadow-xl">
+        <div
+          data-tour="hero-actions"
+          className="w-full lg:w-80 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4.5 space-y-3 shrink-0 shadow-xl"
+        >
           <div className="flex items-center justify-between pb-2 border-b border-white/20">
             <span className="text-xs font-bold text-white flex items-center gap-1.5">
               <i className="fa-solid fa-wand-magic-sparkles text-[#FFC220] text-xs" />

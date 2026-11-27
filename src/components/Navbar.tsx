@@ -18,6 +18,7 @@ interface Props {
   onToggleCopilot: () => void;
   isExecuting: boolean;
   onOpenInspector: () => void;
+  onStartTour?: () => void;
   mode: InferenceMode;
   byokConfig: BYOKConfig;
 }
@@ -46,6 +47,7 @@ export const Navbar: React.FC<Props> = ({
   onToggleCopilot,
   isExecuting,
   onOpenInspector,
+  onStartTour,
   mode,
   byokConfig,
 }) => {
@@ -116,7 +118,7 @@ export const Navbar: React.FC<Props> = ({
           </div>
 
           {/* Walmart-Style Wide Pill Search Bar */}
-          <form onSubmit={handleSearchSubmit} className="flex-1 max-w-2xl relative">
+          <form onSubmit={handleSearchSubmit} data-tour="search-bar" className="flex-1 max-w-2xl relative">
             <div className="relative flex items-center bg-white rounded-full h-11 pl-4 pr-1 shadow-sm border border-transparent focus-within:ring-2 focus-within:ring-[#FFC220] focus-within:border-transparent transition-all">
               <input
                 type="text"
@@ -145,39 +147,56 @@ export const Navbar: React.FC<Props> = ({
             </div>
           </form>
 
-          {/* Right Action Icons: Language Switcher, Account, My Orders, Spec/BYOK, Cart */}
+          {/* Right Action Icons: Tour Guide, Language Switcher, Account, My Orders, Spec/BYOK, Cart */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* EN / عربي Language Switcher */}
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors cursor-pointer border border-white/25"
-              title="Switch Language (English / arabic)"
-            >
-              <i className="fa-solid fa-globe text-[#FFC220] text-xs" />
-              <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
-            </button>
+            {/* Tour Guide Replay Button */}
+            {onStartTour && (
+              <button
+                type="button"
+                onClick={onStartTour}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors cursor-pointer border border-white/25"
+                title={lang === 'ar' ? 'جولة تعريفية' : 'Tour Guide'}
+                aria-label={lang === 'ar' ? 'جولة تعريفية' : 'Tour Guide'}
+              >
+                <i className="fa-solid fa-route text-[#FFC220] text-xs" />
+                <span className="hidden xl:inline">{lang === 'ar' ? 'جولة تعريفية' : 'Tour Guide'}</span>
+              </button>
+            )}
 
-            {/* Account / User Profile Button */}
-            <button
-              onClick={onOpenAuth}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#004F9A] text-white text-xs font-semibold transition-colors cursor-pointer border border-white/20"
-              title={currentUser ? `Aislexa Account · ${currentUser.name}` : t.signIn}
-            >
-              <i className="fa-solid fa-circle-user text-[#FFC220] text-sm" />
-              <div className="text-start leading-tight hidden md:block">
-                <span className="text-[10px] block opacity-80 font-normal">
-                  {currentUser ? (currentUser.isDemo ? 'Demo' : t.signIn) : t.signIn}
-                </span>
-                <span className="truncate max-w-[85px] block font-bold">
-                  {currentUser ? currentUser.name.split(' ')[0] : t.signIn}
-                </span>
-              </div>
-            </button>
+            {/* EN / عربي Language Switcher + Account Group */}
+            <div data-tour="lang-account" className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLang}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors cursor-pointer border border-white/25"
+                title="Switch Language (English / العربية)"
+              >
+                <i className="fa-solid fa-globe text-[#FFC220] text-xs" />
+                <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
+              </button>
+
+              {/* Account / User Profile Button */}
+              <button
+                onClick={onOpenAuth}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#004F9A] text-white text-xs font-semibold transition-colors cursor-pointer border border-white/20"
+                title={currentUser ? `Aislexa Account · ${currentUser.name}` : t.signIn}
+              >
+                <i className="fa-solid fa-circle-user text-[#FFC220] text-sm" />
+                <div className="text-start leading-tight hidden md:block">
+                  <span className="text-[10px] block opacity-80 font-normal">
+                    {currentUser ? (currentUser.isDemo ? 'Demo' : t.signIn) : t.signIn}
+                  </span>
+                  <span className="truncate max-w-[85px] block font-bold">
+                    {currentUser ? currentUser.name.split(' ')[0] : t.signIn}
+                  </span>
+                </div>
+              </button>
+            </div>
 
             {/* My Orders / ShipVex Shipments Button */}
             {onOpenOrders && (
               <button
+                data-tour="orders-tracking"
                 onClick={onOpenOrders}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#004F9A] text-white text-xs font-semibold transition-colors cursor-pointer border border-white/20 relative"
                 title={t.myOrders}
@@ -267,6 +286,7 @@ export const Navbar: React.FC<Props> = ({
 
           {/* Contextual Embedded AI Assistant Pill */}
           <button
+            data-tour="concierge-trigger"
             onClick={onToggleCopilot}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ml-2 shadow-sm ${isCopilotOpen
               ? 'bg-[#FFC220] text-slate-900 ring-2 ring-white/50'

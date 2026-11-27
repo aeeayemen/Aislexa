@@ -40,6 +40,8 @@ import { AgentWebRuntime } from './runtime/orchestrator';
 import { CATALOG } from './data/catalog';
 import type { Product, ProductCategory } from './data/catalog';
 import { useLanguage } from './context/LanguageContext';
+import { TourGuide, TOUR_STORAGE_KEY } from './components/TourGuide';
+import { AISLEXA_TOUR_STEPS } from './data/tourSteps';
 
 export const App: React.FC = () => {
   const { t } = useLanguage();
@@ -94,6 +96,13 @@ export const App: React.FC = () => {
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isOrdersOpen, setIsOrdersOpen] = useState<boolean>(false);
   const [isInspectorOpen, setIsInspectorOpen] = useState<boolean>(false);
+  const [isTourOpen, setIsTourOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(TOUR_STORAGE_KEY) !== 'true';
+    } catch {
+      return false;
+    }
+  });
 
   // Orders History State (Loaded from localStorage per user ID, empty when signed out)
   const [orders, setOrders] = useState<AislexaOrder[]>(() => {
@@ -784,6 +793,7 @@ export const App: React.FC = () => {
         onToggleCopilot={() => setIsCopilotOpen(!isCopilotOpen)}
         isExecuting={isExecuting}
         onOpenInspector={() => setIsInspectorOpen(true)}
+        onStartTour={() => setIsTourOpen(true)}
         mode={mode}
         byokConfig={byokConfig}
       />
@@ -888,6 +898,13 @@ export const App: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* Interactive Onboarding Tour Guide */}
+      <TourGuide
+        isOpen={isTourOpen}
+        steps={AISLEXA_TOUR_STEPS}
+        onClose={() => setIsTourOpen(false)}
+      />
 
       {/* Embedded Right-Hand AI Shopping Assistant Drawer */}
       <CopilotDrawer
