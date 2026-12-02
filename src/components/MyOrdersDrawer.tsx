@@ -45,7 +45,7 @@ export const MyOrdersDrawer: React.FC<Props> = ({
     if (onTrackOnShipVex) {
       onTrackOnShipVex(trackingNum);
     } else {
-      window.open(`http://localhost:5174#tracking?id=${encodeURIComponent(trackingNum)}`, '_blank');
+      window.open(`https://shipvex-logistics-peer.onrender.com#tracking?id=${encodeURIComponent(trackingNum)}`, '_blank');
     }
   };
 

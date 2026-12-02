@@ -874,7 +874,7 @@ export const App: React.FC = () => {
               {t.footerPeerDesc}
             </p>
             <button
-              onClick={() => handleConnectPeerUrl('http://localhost:5174/agents/shipvex_shipping')}
+              onClick={() => handleConnectPeerUrl('https://shipvex-logistics-peer.onrender.com/agents/shipvex_shipping')}
               className="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0071DC] text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <i className="fa-solid fa-truck-fast text-xs" />
@@ -964,7 +964,7 @@ export const App: React.FC = () => {
           setIsAuthOpen(true);
         }}
         onTrackOnShipVex={(trackingNum) => {
-          window.open(`http://localhost:5174#tracking?id=${encodeURIComponent(trackingNum)}`, '_blank');
+          window.open(`https://shipvex-logistics-peer.onrender.com#tracking?id=${encodeURIComponent(trackingNum)}`, '_blank');
         }}
       />
 
