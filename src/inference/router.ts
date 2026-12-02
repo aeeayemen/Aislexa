@@ -503,7 +503,7 @@ ${step1} ➔ ${step2} ➔ ${step3} ➔ ${step4} ➔ ${step5}
 - 📦 **Current Carrier Status:** **${status}**
 - ⏰ **Estimated Delivery Window:** **${eta}**
 - 🛡️ **Proof of Custody:** Package weight scan and security seal verified at Central Logistics Hub.
-- 📲 **Live GPS Courier Link:** [Inspect Live Status in ShipVex](http://localhost:5174#tracking?id=${encodeURIComponent(cleanId)})
+- 📲 **Live GPS Courier Link:** [Inspect Live Status in ShipVex](https://shipvex-logistics-peer.onrender.com#tracking?id=${encodeURIComponent(cleanId)})
 
 *Real-time logistics telematics verified under Worldwide Agentic Web MVP Profile 0.3 peer protocol.*`;
 
